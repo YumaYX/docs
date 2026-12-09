@@ -5,7 +5,6 @@ index1_categories:
   - editor
   - excel
   - linux
-  - make
   - shell
   - windows
 links:

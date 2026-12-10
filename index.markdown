@@ -1,12 +1,5 @@
 ---
 layout: default
-index1_categories:
-  - commands
-  - editor
-  - excel
-  - linux
-  - shell
-  - windows
 links:
   - name: YS0
     url: https://github.com/YumaYX/YS0
@@ -30,33 +23,15 @@ playground:
 <section>
   <div class="row">
     <div class="one-half column">
-      <h2>INDEX1</h2>
+      <h2>INDEX</h2>
       <ul>
         {% for category in sorted_categories %}
-          {% if page.index1_categories contains category[0] %}
           <li>
             <a href="{{ site.baseurl }}/{{ category[0] | slugify }}">
               {{ category[0] | upcase }}
             </a>
           </li>
-          {% endif %}
         {% endfor %}
-      </ul>
-
-      <h2>INDEX2</h2>
-      <ul>
-        {% for category in sorted_categories %}
-          {% unless page.index1_categories contains category[0] %}
-          <li>
-            <a href="{{ site.baseurl }}/{{ category[0] | slugify }}">
-              {{ category[0] | upcase }}
-            </a>
-          </li>
-          {% endunless %}
-        {% endfor %}
-      </ul>
-      <ul>
-        <li><a href="/docs/all/">All Posts</a></li>
       </ul>
     </div>
 

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title | upper }} | {{ config.title }}{% endblock %}
+
+{% block content %}
+<h2>{{ section.title | upper }} ARTICLE(S)</h2>
+
+<ul>
+  {% for page in section.pages %}
+    <li>
+      <a href="{{ page.permalink | safe }}">{{ page.title }}</a>
+    </li>
+  {% endfor %}
+</ul>
+{% endblock %}

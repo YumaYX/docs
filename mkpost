@@ -6,20 +6,24 @@ if [ "$#" -ne 1 ] ; then
 fi
 
 title="$1"
+title_escaped="${title//\\/\\\\}"
+title_escaped="${title_escaped//\"/\\\"}"
+
 filename_title="${title//・/-}"
 filename_title="${filename_title// /_}"
 
-filename="_posts/$(date +%Y-%m-%d)-$(date +%H%M%S).${$}.${filename_title}.markdown"
+dir="content/uncategorized"
+mkdir -p "$dir"
+
+filename="$dir/$(date +%Y-%m-%d-%H%M%S).${$}.${filename_title}.md"
 
 cat > "$filename" <<PTEMPLATE
 ---
-layout: post
-category: uncategorized
-title: "${title}"
+title: "${title_escaped}"
+taxonomies:
+  allposts:
+    - all
 ---
 PTEMPLATE
 
-#vim "$filename"
-
 echo "$filename"
-

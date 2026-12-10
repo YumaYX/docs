@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% set root = get_section(path="_index.md") %}
+{% set all_tax = get_taxonomy(kind="allposts") %}
+{% set all_term = all_tax.items[0] %}
+{% set all_pages = all_term.pages %}
+
+<section>
+  <div class="row">
+    <div class="one-half column">
+      <h2>INDEX</h2>
+      <ul>
+        {% for sub in root.subsections | sort %}
+          {% set cat = get_section(path=sub) %}
+          <li>
+            <a href="{{ cat.permalink }}">
+              {{ cat.title | upper }}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="one-half column">
+      <h2>LINKS</h2>
+      <ul>
+        <li><a href="https://github.com/YumaYX?tab=repositories">GITHUB REPOSITORIES</a></li>
+        {% for item in section.extra.links %}
+          <li><a href="{{ item.url }}">{{ item.name }}</a></li>
+        {% endfor %}
+      </ul>
+
+      <h2>PLAYGROUND</h2>
+      <ul>
+        {% for item in section.extra.playground %}
+          <li><a href="{{ item.url }}">{{ item.name }}</a></li>
+        {% endfor %}
+      </ul>
+
+      <h2>LATEST ARTICLES</h2>
+      <ul>
+        {% for post in all_pages | sort(attribute="date") | reverse %}
+          {% if loop.index <= 5 %}
+          <li>
+            <a href="{{ post.permalink | safe }}">
+              #{% if loop.index < 10 %}0{% endif %}{{ loop.index }} {{ post.title }}
+            </a>
+          </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+{% endblock %}

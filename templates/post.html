@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} | {{ config.title }}{% endblock %}
+
+{% block content %}
+{% set cat = get_section(path=page.components[0] ~ "/_index.md") %}
+<article>
+
+<small>
+  CATEGORY:
+  <a href="{{ cat.permalink }}">
+    {{ page.components[0] | upper }}
+  </a>
+</small>
+
+<h1>{{ page.title }}</h1>
+{{ page.content | safe }}
+</article>
+{% endblock %}

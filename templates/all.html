@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} | {{ config.title }}{% endblock %}
+
+{% block content %}
+{% set all_tax = get_taxonomy(kind="allposts") %}
+{% set all_term = all_tax.items[0] %}
+{% set all_pages = all_term.pages %}
+
+{{ page.content | safe }}
+
+<ul>
+{% for p in all_pages | sort(attribute="date") | reverse %}
+  <li>{{ p.date | date(format="%Y/%m/%d") }} - <a href="{{ p.permalink | safe }}">{{ p.title }}</a> :{{ p.components[0] }}</li>
+{% endfor %}
+</ul>
+{% endblock %}

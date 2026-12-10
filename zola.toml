@@ -1,0 +1,38 @@
+# The URL the site will be built for
+base_url = "https://yumayx.github.io/docs"
+
+title = "docs"
+description = "nothing special"
+
+# Whether to automatically compile all Sass files in the sass directory
+compile_sass = false
+
+# Whether to build a search index to be used later on by a JavaScript library
+build_search_index = true
+
+# Automatically generate an Atom feed
+generate_feeds = true
+feed_filenames = ["atom.xml"]
+
+# A single-term taxonomy used as a site-wide list of every post.
+# (The bundled Tera has no array-concat filter, so this replaces manual
+# concatenation of all category sections in templates.)
+taxonomies = [
+  { name = "allposts", render = false },
+]
+
+[link_checker]
+# External links in old posts are often stale; do not fail `zola check` on them.
+external_level = "warn"
+
+# Keep Japanese characters in URLs (Jekyll kept them too).
+# "on" would strip non-ASCII characters from slugs.
+[slugify]
+paths = "safe"
+
+[markdown]
+
+[markdown.highlighting]
+theme = "catppuccin-mocha"
+
+[extra]

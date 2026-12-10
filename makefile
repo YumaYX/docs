@@ -1,8 +1,12 @@
-s:	install
-	bundle exec jekyll server -H 0.0.0.0 -P 4001
+ZOLA ?= zola
 
-install:
-	bundle install
+s: serve
+
+serve:
+	$(ZOLA) serve --interface 0.0.0.0 --port 4001 --base-url /
+
+build:
+	$(ZOLA) build
 
 clean:
 	git clean -fd
@@ -19,4 +23,3 @@ port:
 	sudo systemctl restart firewalld
 	sudo firewall-cmd --permanent --zone=public --add-port=4001/tcp
 	sudo firewall-cmd --reload
-

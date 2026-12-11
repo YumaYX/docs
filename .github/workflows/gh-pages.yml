@@ -36,6 +36,9 @@ jobs:
       - name: Build with Zola
         run: |
           zola build
+      - name: Minify CSS
+        run: |
+          python3 tools/minify_css.py public/assets/css/*.css
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

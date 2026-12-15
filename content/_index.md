@@ -11,7 +11,6 @@ links = [
   { name = "YS1XL", url = "https://github.com/YumaYX/YS1XL/" },
   { name = "theshow", url = "https://github.com/YumaYX/theshow/" },
 ]
-]
 playground = [
   { name = "Date", url = "date.html" },
 ]

@@ -2,9 +2,12 @@ ZOLA ?= zola
 
 ZOLA_VERSION := $(shell grep -oE 'ZOLA_VERSION=[0-9.]+' .github/workflows/gh-pages.yml | head -1 | cut -d= -f2)
 
-.PHONY: s serve build check-zola clean pub port
+.PHONY: s serve edit build check-zola clean pub port
 
 s: serve
+
+edit:
+	./tools/edit.sh
 
 serve:
 	$(ZOLA) serve --interface 0.0.0.0 --port 4001 --base-url /

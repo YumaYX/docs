@@ -1,7 +1,7 @@
 +++
 title = "docs"
 template = "index.html"
-sort_by = "none"
+sort_by = "slug"
 
 [extra]
 links = [

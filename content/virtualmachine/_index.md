@@ -1,6 +1,6 @@
 +++
 title = "virtualmachine"
-sort_by = "slug"
+sort_by = "title"
 template = "section.html"
 page_template = "post.html"
 +++

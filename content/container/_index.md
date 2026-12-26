@@ -1,6 +1,6 @@
 +++
 title = "container"
-sort_by = "slug"
+sort_by = "title"
 template = "section.html"
 page_template = "post.html"
 +++
